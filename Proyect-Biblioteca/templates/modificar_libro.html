@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}Modificar libro{% endblock %}
+
+{% block contenido %}
+<h2>Modificar libro</h2>
+
+<div class="mb-3">
+    <label for="editarId" class="form-label">ID:</label>
+    <input type="number" class="form-control" id="editarId" value="{{ id }}" readonly>
+</div>
+
+<div class="mb-3">
+    <label for="editarTitulo" class="form-label">Título:</label>
+    <input type="text" class="form-control" id="editarTitulo">
+</div>
+
+<div class="mb-3">
+    <label for="editarAutor" class="form-label">Autor:</label>
+    <input type="text" class="form-control" id="editarAutor">
+</div>
+
+<div class="mb-3">
+    <label for="editarStock" class="form-label">Stock:</label>
+    <input type="number" class="form-control" id="editarStock" min="0">
+</div>
+
+<button class="btn btn-primary" onclick="modificarLibro()">Guardar cambios</button>
+
+<a class="btn btn-link" href="/libros">Volver al listado</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    cargarLibroEditar();
+</script>
+{% endblock %}

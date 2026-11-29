@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block titulo %}Listado de libros{% endblock %}
+
+{% block contenido %}
+<h1>Listado de libros</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titulo</th>
+            <th>Autor</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody id="tablaLibros"></tbody>
+</table>
+{% endblock %}
+
+{% block scripts %}
+<script>listarLibros()</script>
+{% endblock %}

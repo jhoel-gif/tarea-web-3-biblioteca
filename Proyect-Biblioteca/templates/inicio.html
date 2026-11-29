@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block titulo %}Bienvenida - Biblioteca{% endblock %}
+
+{% block contenido %}
+<div class="p-5 mb-4 bg-body-tertiary rounded-3">
+    <h1 class="display-5 fw-bold">Bienvenido a la Biblioteca</h1>
+    <p class="fs-5">Sistema para administrar los libros y los préstamos a estudiantes.</p>
+    <a class="btn btn-primary me-2" href="{{ url_for('lista_de_libros') }}">Ver libros</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('pagina_biblioteca') }}">Préstamos</a>
+</div>
+{% endblock %}

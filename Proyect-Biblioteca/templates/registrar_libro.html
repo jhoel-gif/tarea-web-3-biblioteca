@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titulo %}Registro de libros{% endblock %}
+
+{% block contenido %}
+<h2>Registrar nuevo libro</h2>
+
+<div class="mb-3">
+    <label for="titulo" class="form-label">Título:</label>
+    <input type="text" class="form-control" id="titulo">
+</div>
+
+<div class="mb-3">
+    <label for="autor" class="form-label">Autor:</label>
+    <input type="text" class="form-control" id="autor">
+</div>
+
+<div class="mb-3">
+    <label for="stock" class="form-label">Stock:</label>
+    <input type="number" class="form-control" id="stock" min="0">
+</div>
+
+<button class="btn btn-primary" onclick="registrarLibro()">
+    Registrar libro
+</button>
+
+<p id="mensaje"></p>
+{% endblock %}

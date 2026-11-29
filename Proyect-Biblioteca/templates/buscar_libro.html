@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block titulo %}Buscar libro{% endblock %}
+
+{% block contenido %}
+<h2>Buscar libro por ID</h2>
+
+<div class="mb-3">
+    <label for="idBuscar" class="form-label">ID del libro:</label>
+    <input type="number" class="form-control" id="idBuscar" min="1">
+</div>
+
+<button class="btn btn-primary" onclick="buscarLibro()">Buscar libro</button>
+
+<h3 class="mt-4">Resultado de la búsqueda</h3>
+
+<p id="resultadoBusqueda"></p>
+{% endblock %}

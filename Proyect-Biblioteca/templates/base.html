@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Biblioteca{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('inicio') }}">Biblioteca</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menu" aria-controls="menu" aria-expanded="false"
+                    aria-label="Mostrar menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav me-auto">
+                    {% set enlaces = [
+                        ("inicio", "Inicio", ["inicio"]),
+                        ("lista_de_libros", "Libros", ["lista_de_libros", "pagina_modificar_libro"]),
+                        ("registro_de_libros", "Registrar libro", ["registro_de_libros"]),
+                        ("buscar_libro", "Buscar libro", ["buscar_libro"]),
+                        ("pagina_biblioteca", "Préstamos", ["pagina_biblioteca"]),
+                    ] %}
+                    {% for endpoint, texto, activos in enlaces %}
+                    <li class="nav-item">
+                        <a class="nav-link{% if request.endpoint in activos %} active{% endif %}"
+                           href="{{ url_for(endpoint) }}">{{ texto }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='biblioteca.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

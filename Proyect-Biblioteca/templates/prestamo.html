@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block titulo %}Biblioteca - Gestión de préstamos{% endblock %}
+
+{% block contenido %}
+<h1>Biblioteca</h1>
+<p class="subtitulo">Registro y devolución de préstamos</p>
+
+<section>
+    <h2>Nuevo préstamo</h2>
+    <form id="formPrestamo">
+        <div class="mb-3">
+            <label for="libro" class="form-label">Libro disponible</label>
+            <select id="libro" class="form-select" required>
+                <option value="">Cargando libros...</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="estudiante" class="form-label">Nombre del estudiante</label>
+            <input id="estudiante" type="text" class="form-control" maxlength="100" required
+                   placeholder="Ej. María Quispe">
+        </div>
+
+        <button id="btnRegistrar" type="submit" class="btn btn-primary">Registrar préstamo</button>
+    </form>
+</section>
+
+<p id="mensaje" role="status" aria-live="polite"></p>
+
+<section>
+    <h2>Préstamos pendientes</h2>
+
+    <div class="tabla">
+        <table class="table table-striped">
+            <thead>
+                <tr><th>ID</th><th>Libro</th><th>Estudiante</th><th>Acción</th></tr>
+            </thead>
+            <tbody id="tablaPrestamos"></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
